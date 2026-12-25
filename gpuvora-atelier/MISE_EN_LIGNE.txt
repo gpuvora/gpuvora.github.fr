@@ -1,0 +1,7 @@
+Mise en ligne avec GitHub (mise à jour à 5 h sans PC allumé)
+1. Créez un compte sur github.com puis un dépôt "gpuvora" (public pour l'offre gratuite de Pages).
+2. Envoyez-y tout le contenu de cette archive, y compris le dossier .github (GitHub Desktop le fait simplement).
+3. Dans le dépôt : Settings > Pages > Source : "GitHub Actions".
+4. Onglet Actions > "GPUVORA mise à jour" > Run workflow. L'adresse du site s'affiche à la fin.
+Ne mettez jamais de clé personnelle dans sources.json si le dépôt est public.
+GitHub peut retarder une tâche planifiée et la suspend après une longue inactivité du dépôt.
