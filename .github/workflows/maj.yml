@@ -1,0 +1,30 @@
+name: GPUVORA mise à jour et mise en ligne
+on:
+  schedule:
+    - cron: "0 3 * * *"
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: gpuvora
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 collecteur/collecteur.py --once
+      - run: |
+          git config user.name "gpuvora"
+          git config user.email "actions@users.noreply.github.com"
+          git add collecteur/*.json gpuvora-atelier/*.js
+          git diff --cached --quiet || (git commit -m "Relevé du jour" && git push)
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: gpuvora-atelier
+      - uses: actions/deploy-pages@v4
