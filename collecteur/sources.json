@@ -1,0 +1,4 @@
+{"sources": [],
+ "cards": {},
+ "_exemple_source": {"name":"Nom du marchand","url":"https://adresse-du-flux-fournie-par-le-programme","format":"csv","delimiter":";","every_seconds":3600,"columns":{"ean":"ean","price":"price","shipping":"shipping","link":"deeplink","condition":"condition","stock":"in_stock"}},
+ "_exemple_cards": {"EAN_EXACT_DE_LA_CARTE":["asus-tuf-4070s-oc","GeForce RTX 4070 SUPER"]}}

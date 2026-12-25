@@ -1,0 +1,23 @@
+// Aucune donnée inventée : ces fonctions remplacent les démonstrations.
+const R=window.GV_REEL||{},court=n=>n.toLowerCase().replace(/^(geforce|radeon) /,'');
+const PRIX=ALL.filter((c,i)=>R[court(c[0])]&&ALL.findIndex(x=>x[0]===c[0])===i).map(c=>({n:c[0],go:c[3],r:R[court(c[0])]}));
+const dernier=r=>r.v[r.v.length-1],evol=r=>Math.round((dernier(r)/r.v[r.v.length-2]-1)*1000)/10;
+const entete=t=>`<div class="panelhead"><h3>${t}</h3><form method="dialog"><button class="save">Fermer</button></form></div>`;
+function simHistory(){const p=HIST[$('hGpu').value];hData=[];$('hSvg').innerHTML='';$('hSvg').onpointermove=$('hSvg').onpointerdown=null;$('hStats').innerHTML='';$('hTable').innerHTML='';$('hFrom').textContent='';$('hFrom').nextElementSibling.textContent='';$('hTitle').textContent=p?full(p).trim():'';$('hRead').textContent='Aucun prix relevé pour cette carte dans cet état.';$('hScore').innerHTML='<p class="facts">Pas de relevé, donc pas d’analyse.</p>';$('hSvg').parentNode.querySelector('.panelhead span').textContent=''}
+function openCard(i){const c=ALL[i],r=R[court(c[0])];$('dlg').innerHTML=entete(c[0])+`<p class="facts">Mémoire : ${c[3]?c[3]+' Go':'non renseignée'}<br>Consommation : ${c[4]?c[4]+' W':'non renseignée'}<br>Calcul théorique : ${c[5]?c[5]+' TFLOPS':'non renseigné'}<br>Bande passante : ${c[6]?c[6]+' Go/s':'non renseignée'}<br>Prix neuf : ${r?money(dernier(r))+' ('+moisFr(r.mois[r.mois.length-1])+')':'non relevé'}</p>`;$('dlg').showModal()}
+function openCompare(){const l=cmp.map(n=>ALL.find(c=>c[0]===n)||[n]),lignes=[['Mémoire (Go)',c=>c[3]],['Consommation (W)',c=>c[4]],['Calcul (TFLOPS)',c=>c[5]],['Prix de lancement ($)',c=>c[7]],['Prix neuf relevé (€)',c=>R[court(c[0])]&&dernier(R[court(c[0])])]];$('dlg').innerHTML=entete('Comparateur')+`<table><tr><th></th>${l.map(c=>`<th>${c[0]}</th>`).join('')}</tr>${lignes.map(([t,f])=>`<tr><td>${t}</td>${l.map(c=>`<td>${f(c)||'—'}</td>`).join('')}</tr>`).join('')}</table>`;$('dlg').showModal()}
+function renderAlerts(){const cur=a=>{const r=R[court(a.name)];return r&&dernier(r)};
+$('alertList').innerHTML=alerts.map((a,i)=>{const c=cur(a);return `<div class="alertline"><i class="alertdot"></i><div style="flex:1"><strong>${a.name}</strong><small>${c?`Relevé ${money(c)} · cible ${money(a.price)} · ${c<=a.price?'Seuil atteint':'encore '+money(Math.round((c-a.price)*100)/100)+' à baisser'}`:'Prix non relevé'}</small></div><button class="save" data-del="${i}" aria-label="Supprimer">×</button></div>`}).join('')||'<div class="empty-note">Aucune alerte.</div>';
+$('aStats').innerHTML=[['Alertes actives',alerts.length],['Seuils atteints',alerts.filter(a=>cur(a)<=a.price).length],['Modèles avec prix',PRIX.length]].map(m=>`<div class="metric"><div class="metric-top">${m[0]}</div><div class="metric-value">${m[1]}</div></div>`).join('');
+$('aIdeas').previousElementSibling.querySelector('h3').textContent='Évolution du mois';
+$('aIdeas').innerHTML=[...PRIX].sort((a,b)=>evol(a.r)-evol(b.r)).slice(0,5).map(x=>`<div class="move"><span>${x.n}</span><b>${money(dernier(x.r))} · ${pct(evol(x.r))}</b></div>`).join('');
+document.querySelectorAll('[data-del]').forEach(x=>x.onclick=()=>{alerts.splice(+x.dataset.del,1);saveAlerts()})}
+function renderRank(){$('rankList').innerHTML=PRIX.filter(x=>x.go).sort((a,b)=>dernier(a.r)/a.go-dernier(b.r)/b.go).map((x,i)=>`<div class="rankrow"><div class="ranknum">${i+1}</div><div><strong>${x.n}</strong><div class="facts">${money(dernier(x.r))} · ${x.go} Go</div></div><b>${money(Math.round(dernier(x.r)/x.go))} / Go</b></div>`).join('')}
+// Indice publié par LaBonneConfig, relevé du 25/12/2026 (base 100 = août 2026)
+const IDX=[['2026-08',100],['2026-09',112.9],['2026-10',123],['2026-11',139],['2026-12',148.1]];
+const barres=`<div class="panel"><div class="panelhead"><h3>Indice des cartes graphiques</h3><span>base 100 = août 2026</span></div>${IDX.map(([m,v])=>`<div class="move"><span>${moisFr(m)}</span><b>${v.toLocaleString('fr-FR')}</b></div><div class="bar"><i style="width:${v/148.1*100}%"></i></div>`).join('')}</div>`;
+$('realIndex').innerHTML=barres;
+$('realHome').innerHTML=barres+`<div class="panel" style="margin:16px 0"><div class="panelhead"><h3>Prix neufs du mois et évolution</h3></div>${PRIX.map(x=>`<div class="move"><span>${x.n}</span><b class="${evol(x.r)>0?'negative':'positive'}">${money(dernier(x.r))} · ${pct(evol(x.r))}</b></div>`).join('')}</div>`;
+$('alertGpu').innerHTML='';PRIX.forEach(x=>$('alertGpu').add(new Option(x.n)));
+const prem=HIST.findIndex(p=>R[court(p[0])]);if(prem>=0)$('hGpu').value=prem;
+renderAlerts();renderRank();renderHistory();renderProducts();renderGuide();

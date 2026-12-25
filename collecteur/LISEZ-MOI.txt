@@ -1,0 +1,11 @@
+1. Inscrivez-vous aux programmes d'affiliation et récupérez l'adresse de chaque flux produits.
+2. Remplissez "sources" et "cards" dans sources.json (modèles : _exemple_source et _exemple_cards).
+   "cards" relie le code EAN exact d'un produit à sa fiche : pas d'EAN, pas de prix.
+3. Lancez : python3 collecteur.py  (laissez la fenêtre ouverte, ou hébergez-le sur un serveur).
+Ne publiez jamais sources.json : les adresses de flux contiennent souvent une clé personnelle.
+
+MISE A JOUR CHAQUE JOUR A 5 H
+Windows (PC allume, reglé sur l heure française) : double-cliquez une fois sur installer_mise_a_jour_5h.bat.
+Serveur Linux (crontab -e) :
+CRON_TZ=Europe/Paris
+0 5 * * * python3 /chemin/collecteur/collecteur.py --once

@@ -1,0 +1,3 @@
+Déposez ici une photo par fiche, au nom exact affiché sur la carte (ex. msi-ventus2x-4070s-oc.jpg).
+Utilisez uniquement des visuels que vous avez le droit de publier (kit presse, flux marchand autorisé, vos photos).
+Accueil : pour utiliser une vraie photo détourée (fond transparent, droits de publication requis), nommez-la hero.png et déposez-la ici.
