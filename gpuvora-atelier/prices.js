@@ -1,1 +1,1 @@
-window.GV_PRICES={"updated": 1798192299, "offers": {}, "rupture": [], "history": {}};
+window.GV_PRICES={"updated": 1798192692, "offers": {}, "rupture": [], "history": {}};
